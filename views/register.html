@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Login System | Register</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body data-page="register">
+    <main class="auth-shell">
+      <section class="hero-panel">
+        <div class="brand-mark">SLS</div>
+        <h1>Create a secure account.</h1>
+        <p>
+          Registration enforces strong passwords, prevents duplicate accounts, and can provision
+          a TOTP secret for optional two-factor authentication.
+        </p>
+        <ul class="feature-list">
+          <li>Minimum 12-character passwords</li>
+          <li>Unique usernames and emails</li>
+          <li>Optional QR-based 2FA setup</li>
+        </ul>
+      </section>
+
+      <section class="auth-card">
+        <div class="card-header">
+          <span class="eyebrow">Start here</span>
+          <h2>Register</h2>
+          <p>Your password is hashed before it is stored in SQLite.</p>
+        </div>
+
+        <div id="registerAlert" class="alert" hidden></div>
+
+        <form id="registerForm" class="form-grid" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input type="text" name="username" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="new-password" required />
+            <small>Use 12+ characters with uppercase, lowercase, number, and symbol.</small>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="enable2fa" />
+            <span>Enable two-factor authentication with Google Authenticator</span>
+          </label>
+
+          <button type="submit" class="primary-button">Create account</button>
+        </form>
+
+        <section id="twofaSetup" class="twofa-card" hidden>
+          <h3>2FA setup</h3>
+          <p>Scan this QR code with Google Authenticator, Authy, or another TOTP app.</p>
+          <img id="twofaQr" alt="Two-factor authentication QR code" />
+          <div class="secret-box">
+            <span>Manual secret</span>
+            <code id="twofaSecret"></code>
+          </div>
+        </section>
+
+        <p class="auth-switch">
+          Already registered? <a href="/login">Sign in</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

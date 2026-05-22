@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Login System | Login</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body data-page="login">
+    <main class="auth-shell">
+      <section class="hero-panel">
+        <div class="brand-mark">SLS</div>
+        <h1>Secure login built for cybersecurity demos.</h1>
+        <p>
+          This app demonstrates password hashing, SQL injection defense, session management,
+          rate limiting, and optional Google Authenticator support.
+        </p>
+        <ul class="feature-list">
+          <li>bcrypt password hashing</li>
+          <li>SQLite parameterized queries</li>
+          <li>Protected sessions and logout</li>
+        </ul>
+      </section>
+
+      <section class="auth-card">
+        <div class="card-header">
+          <span class="eyebrow">Welcome back</span>
+          <h2>Sign in</h2>
+          <p>Use your username or email to access the dashboard.</p>
+        </div>
+
+        <div id="loginAlert" class="alert" hidden></div>
+
+        <form id="loginForm" class="form-grid" novalidate>
+          <label class="field">
+            <span>Username or email</span>
+            <input type="text" name="identifier" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+
+          <label class="field">
+            <span>2FA code</span>
+            <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Optional unless 2FA is enabled" />
+          </label>
+
+          <button type="submit" class="primary-button">Login securely</button>
+        </form>
+
+        <p class="auth-switch">
+          New here? <a href="/register">Create an account</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

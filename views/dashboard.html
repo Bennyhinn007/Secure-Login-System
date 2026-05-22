@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Login System | Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body data-page="dashboard">
+    <main class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <span class="eyebrow">Protected area</span>
+          <h1 id="welcomeMessage">Loading secure dashboard...</h1>
+          <p id="dashboardIntro">Your authenticated session details will appear below.</p>
+        </div>
+        <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="dashboard-card">
+          <h2>Session info</h2>
+          <dl class="info-list">
+            <div>
+              <dt>Session ID</dt>
+              <dd id="sessionId">Loading...</dd>
+            </div>
+            <div>
+              <dt>Expires</dt>
+              <dd id="sessionExpires">Loading...</dd>
+            </div>
+            <div>
+              <dt>Authenticated at</dt>
+              <dd id="authenticatedAt">Loading...</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="dashboard-card">
+          <h2>Account status</h2>
+          <dl class="info-list">
+            <div>
+              <dt>Username</dt>
+              <dd id="accountUsername">Loading...</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd id="accountEmail">Loading...</dd>
+            </div>
+            <div>
+              <dt>2FA</dt>
+              <dd id="twofaStatus">Loading...</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="dashboard-card dashboard-note">
+        <h2>Security notes</h2>
+        <p>
+          This session is protected by HttpOnly cookies, server-side session storage, Helmet, and a
+          login rate limiter. All auth checks happen on the server.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
